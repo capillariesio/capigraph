@@ -11,23 +11,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Install goveralls
       run: go install github.com/mattn/goveralls@latest
 
     - name: Set up Go
-      uses: actions/setup-go@v3
+      uses: actions/setup-go@v6
       with:
-        go-version: '1.26.1'
+        go-version: '1.27.1'
 
     - name: Build
       run: go build -v ./...
 
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v8
+      uses: golangci/golangci-lint-action@v9
       with:
-        version: v2.11.4
+        version: v2.14.0
         args: --verbose --timeout 10m --fix=false --config=.golangci.yml ./...
 
     - name: Generate coverage report for coveralls.io
@@ -41,7 +41,7 @@ jobs:
   
     - name: . test coverage threshold check
       env:
-          TESTCOVERAGE_THRESHOLD: 94.7
+          TESTCOVERAGE_THRESHOLD: 96.0
       run: |
             go test -v ./... -coverprofile coverage.out -covermode count
             totalCoverage=`go tool cover -func=coverage.out | grep total | grep -Eo '[0-9]+\.[0-9]+'`
